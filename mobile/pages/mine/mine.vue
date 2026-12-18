@@ -19,7 +19,8 @@ import { computed } from 'vue'
 import state, { logout } from '../../store'
 
 const userInfo = computed(() => state.userInfo || {})
-const nav = url => uni.navigateTo({ url })
+const TAB_PAGES = ['/pages/index/index', '/pages/claim/claim', '/pages/message/message', '/pages/mine/mine']
+const nav = url => (TAB_PAGES.includes(url) ? uni.switchTab({ url }) : uni.navigateTo({ url }))
 const handleLogout = () => {
   logout()
   uni.showToast({ title: '已退出' })

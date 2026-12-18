@@ -6,7 +6,7 @@
         <text :class="['tag', item.type === 'found' ? 'found' : 'lost']">{{ item.type === 'found' ? '招领' : '失物' }}</text>
       </view>
       <view class="row"><text class="label">地点</text><text>{{ item.location || '-' }}</text></view>
-      <view class="row"><text class="label">时间</text><text>{{ item.happenTime || '-' }}</text></view>
+      <view class="row"><text class="label">时间</text><text>{{ fmt(item.happenTime) }}</text></view>
       <view class="row"><text class="label">状态</text><text>{{ statusText(item.status) }}</text></view>
       <view class="row"><text class="label">描述</text><text>{{ item.description || '-' }}</text></view>
     </view>
@@ -27,6 +27,7 @@ const item = ref({})
 const featureDesc = ref('')
 const contactInfo = ref('')
 const statusText = s => ({ online: '展示中', pending: '待审核', offline: '已下架', claimed: '已认领' }[s] || s)
+const fmt = t => (t ? String(t).replace('T', ' ').slice(0, 16) : '-')
 
 const load = async id => { item.value = await get('/item/' + id) }
 const submitClaim = async () => {
@@ -34,7 +35,7 @@ const submitClaim = async () => {
   try {
     await post('/claim', { itemId: item.value.id, featureDesc: featureDesc.value, contactInfo: contactInfo.value })
     uni.showToast({ title: '提交成功' })
-    setTimeout(() => uni.navigateTo({ url: '/pages/claim/claim' }), 600)
+    setTimeout(() => uni.switchTab({ url: '/pages/claim/claim' }), 600)
   } catch (e) { /* 请求封装已提示 */ }
 }
 onLoad(options => load(options.id))

@@ -4,7 +4,7 @@
       <span>{{ item.title }} <el-tag :type="item.type === 'found' ? 'success' : 'warning'">{{ item.type === 'found' ? '招领' : '失物' }}</el-tag></span>
     </template>
     <el-descriptions :column="2" border>
-      <el-descriptions-item label="分类">{{ item.categoryName || item.categoryId || '-' }}</el-descriptions-item>
+      <el-descriptions-item label="分类">{{ categoryName }}</el-descriptions-item>
       <el-descriptions-item label="地点">{{ item.location || '-' }}</el-descriptions-item>
       <el-descriptions-item label="发生时间">{{ item.happenTime || '-' }}</el-descriptions-item>
       <el-descriptions-item label="状态">{{ statusText(item.status) }}</el-descriptions-item>
@@ -28,20 +28,26 @@
 </template>
 
 <script setup>
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { getItemDetail, submitClaim as submitClaimApi } from '../api'
+import { getItemDetail, getCategories, submitClaim as submitClaimApi } from '../api'
 
 const route = useRoute()
 const item = ref({})
+const categories = ref([])
 const loading = ref(false)
 const claimVisible = ref(false)
 const claimForm = reactive({ itemId: null, featureDesc: '', contactInfo: '' })
 const statusText = s => ({ online: '展示中', pending: '待审核', offline: '已下架', claimed: '已认领' }[s] || s)
+const categoryName = computed(() => categories.value.find(c => c.id === item.value.categoryId)?.name || item.value.categoryName || item.value.categoryId || '-')
 const load = async () => {
   loading.value = true
-  try { item.value = await getItemDetail(route.params.id) } finally { loading.value = false }
+  try {
+    const [detail, cats] = await Promise.all([getItemDetail(route.params.id), getCategories()])
+    item.value = detail
+    categories.value = cats || []
+  } finally { loading.value = false }
 }
 const openClaim = () => {
   claimForm.itemId = item.value.id

@@ -1,10 +1,10 @@
 <template>
   <div>
     <el-row :gutter="20">
-      <el-col :span="6"><el-card><div class="stat"><div class="num">{{ stats.items }}</div><div class="label">启事总数</div></div></el-card></el-col>
-      <el-col :span="6"><el-card><div class="stat"><div class="num">{{ stats.claims }}</div><div class="label">认领申请</div></div></el-card></el-col>
-      <el-col :span="6"><el-card><div class="stat"><div class="num">{{ stats.users }}</div><div class="label">注册用户</div></div></el-card></el-col>
-      <el-col :span="6"><el-card><div class="stat"><div class="num">{{ stats.messages }}</div><div class="label">消息通知</div></div></el-card></el-col>
+      <el-col :span="isAdmin ? 6 : 8"><el-card><div class="stat"><div class="num">{{ stats.items }}</div><div class="label">启事总数</div></div></el-card></el-col>
+      <el-col :span="isAdmin ? 6 : 8"><el-card><div class="stat"><div class="num">{{ stats.claims }}</div><div class="label">{{ isAdmin ? '认领申请' : '我的认领' }}</div></div></el-card></el-col>
+      <el-col v-if="isAdmin" :span="6"><el-card><div class="stat"><div class="num">{{ stats.users }}</div><div class="label">注册用户</div></div></el-card></el-col>
+      <el-col :span="isAdmin ? 6 : 8"><el-card><div class="stat"><div class="num">{{ stats.messages }}</div><div class="label">消息通知</div></div></el-card></el-col>
     </el-row>
     <el-card style="margin-top:20px">
       <template #header>系统简介</template>
@@ -15,15 +15,18 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
-import { getItemList, getClaimList, getUserList, getMessages } from '../api'
+import { ref, computed, onMounted } from 'vue'
+import { getItemList, getClaimList, getMyClaims, getUserList, getMessages } from '../api'
+import { useUserStore } from '../store'
+const userStore = useUserStore()
+const isAdmin = computed(() => userStore.isAdmin)
 const stats = ref({ items: 0, claims: 0, users: 0, messages: 0 })
 onMounted(async () => {
   try {
     const [items, claims, users, msgs] = await Promise.all([
       getItemList({ pageNum: 1, pageSize: 1 }),
-      getClaimList({ pageNum: 1, pageSize: 1 }),
-      getUserList({ pageNum: 1, pageSize: 1 }),
+      isAdmin.value ? getClaimList({ pageNum: 1, pageSize: 1 }) : getMyClaims({ pageNum: 1, pageSize: 1 }),
+      isAdmin.value ? getUserList({ pageNum: 1, pageSize: 1 }) : Promise.resolve(null),
       getMessages()
     ])
     stats.value = {

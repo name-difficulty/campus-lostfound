@@ -1,0 +1,20 @@
+# ===== 构建与依赖产物（提交前必须排除）=====
+# 后端
+backend/target/
+# 前端
+frontend/node_modules/
+frontend/dist/
+# 移动端
+mobile/unpackage/
+mobile/node_modules/
+mobile/dist/
+
+# ===== 编辑器/系统文件 =====
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# ===== 日志 =====
+*.log

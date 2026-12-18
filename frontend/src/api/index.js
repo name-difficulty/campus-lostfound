@@ -27,6 +27,9 @@ export const submitClaim = data => request.post('/claim', data)
 export const getMyClaims = params => request.get('/claim/my', { params })
 export const getClaimList = params => request.get('/admin/claim/list', { params })
 export const auditClaim = (id, data) => request.put(`/admin/claim/${id}/audit`, data)
+export const followupClaim = (id, data) => request.put(`/admin/claim/${id}/followup`, data)
+export const getClaimFollowups = id => request.get(`/claim/${id}/followups`)
+export const replyFollowup = (id, data) => request.put(`/claim/followup/${id}/reply`, data)
 
 // 消息
 export const getMessages = () => request.get('/message/list')

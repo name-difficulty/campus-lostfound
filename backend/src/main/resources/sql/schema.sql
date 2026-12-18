@@ -41,7 +41,7 @@ CREATE TABLE IF NOT EXISTS claim_apply (
   claimant_id BIGINT NOT NULL,
   feature_desc VARCHAR(500) COMMENT '认领凭证描述',
   contact_info VARCHAR(100),
-  status VARCHAR(15) NOT NULL DEFAULT 'pending' COMMENT 'pending/approved/rejected',
+  status VARCHAR(15) NOT NULL DEFAULT 'pending' COMMENT 'pending/querying/approved/rejected',
   create_time DATETIME DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (item_id) REFERENCES lost_found_item(id),
   FOREIGN KEY (claimant_id) REFERENCES sys_user(id)
@@ -54,6 +54,18 @@ CREATE TABLE IF NOT EXISTS audit_record (
   result VARCHAR(15) NOT NULL COMMENT 'approved/rejected',
   opinion VARCHAR(500),
   audit_time DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (claim_id) REFERENCES claim_apply(id),
+  FOREIGN KEY (auditor_id) REFERENCES sys_user(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS claim_followup (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  claim_id BIGINT NOT NULL,
+  auditor_id BIGINT NOT NULL,
+  question VARCHAR(500) NOT NULL COMMENT '审核者追问内容',
+  reply VARCHAR(500) COMMENT '申请人回复',
+  reply_time DATETIME,
+  create_time DATETIME DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (claim_id) REFERENCES claim_apply(id),
   FOREIGN KEY (auditor_id) REFERENCES sys_user(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

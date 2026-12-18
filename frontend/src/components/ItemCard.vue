@@ -1,7 +1,7 @@
 <template>
   <el-card shadow="hover" class="item-card" @click="$emit('detail', item.id)">
     <div class="thumb">
-      <el-icon :size="40"><Picture v-if="!item.imageUrl" /></el-icon>
+      <el-icon v-if="!item.imageUrl" :size="40"><Picture /></el-icon>
       <img v-else :src="item.imageUrl" alt="物品图片" />
     </div>
     <div class="title">{{ item.title }}</div>

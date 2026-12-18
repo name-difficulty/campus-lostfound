@@ -31,7 +31,7 @@
 import { ref, reactive, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { getItemDetail, submitClaim } from '../api'
+import { getItemDetail, submitClaim as submitClaimApi } from '../api'
 
 const route = useRoute()
 const item = ref({})
@@ -50,7 +50,7 @@ const openClaim = () => {
   claimVisible.value = true
 }
 const submitClaim = async () => {
-  await submitClaim(claimForm)
+  await submitClaimApi(claimForm)
   ElMessage.success('认领申请已提交，请等待审核')
   claimVisible.value = false
   load()

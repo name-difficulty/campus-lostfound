@@ -47,4 +47,4 @@ Windows PowerShell 用 `$env:DB_PASSWORD="..."` 设置。
 - 密码在 `data.sql` 中以 BCrypt 哈希存储（不可逆）；部署真实环境时请删除这些演示账号。
 
 ## 接口数量
-后端共 24 个 RESTful 接口，详见 `接口对接说明.md`。
+后端共 25 个 RESTful 接口，详见 `接口对接说明.md`。

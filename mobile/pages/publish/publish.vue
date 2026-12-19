@@ -12,7 +12,7 @@
         <view class="item"><text class="label">分类</text><view class="picker">{{ categoryNames[categoryIndex] || '请选择' }}</view></view>
       </picker>
       <view class="item"><text class="label">地点</text><input v-model="form.location" class="input" placeholder="丢失/拾获地点" /></view>
-      <view class="item"><text class="label">描述</text><textarea v-model="form.description" class="textarea" placeholder="物品特征描述" /></view>
+      <view class="item item-desc"><text class="label">描述</text><textarea v-model="form.description" class="textarea" placeholder="物品特征描述" /></view>
       <button class="btn" :loading="loading" @click="submit">发布启事</button>
     </view>
   </view>
@@ -50,9 +50,11 @@ onLoad(async () => {
 <style scoped>
 .form { background: #fff; margin: 20rpx; border-radius: 16rpx; padding: 20rpx 28rpx; }
 .item { display: flex; align-items: center; min-height: 96rpx; border-bottom: 1rpx solid #f0f0f0; }
+.item-desc { align-items: flex-start; padding: 20rpx 0; }
 .label { width: 120rpx; color: #666; font-size: 28rpx; flex-shrink: 0; }
+.item-desc .label { line-height: 44rpx; padding-top: 28rpx; }
 .input { flex: 1; font-size: 28rpx; height: 80rpx; }
-.textarea { flex: 1; font-size: 28rpx; height: 160rpx; padding: 16rpx 0; }
+.textarea { flex: 1; min-width: 0; box-sizing: border-box; font-size: 28rpx; height: 160rpx; line-height: 44rpx; padding: 18rpx 0; }
 .picker { font-size: 28rpx; color: #333; }
 .radio { font-size: 28rpx; margin-right: 40rpx; }
 .btn { background: #2F5496; color: #fff; border-radius: 12rpx; font-size: 30rpx; margin-top: 32rpx; }

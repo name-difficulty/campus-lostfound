@@ -8,4 +8,5 @@ public interface UserService {
     User getById(Long id);
     Page<User> page(PageDTO dto);
     void updateStatus(Long id, Integer status);
+    void changePassword(Long userId, String oldPassword, String newPassword);
 }

@@ -1,6 +1,14 @@
 // 网络请求统一封装
-// H5 调试用 localhost；真机调试需改为电脑局域网 IP，如 http://192.168.1.10:8080
-const BASE_URL = 'http://localhost:8080'
+// H5 调试：自动使用当前页面主机名（本机浏览器即 localhost），端口 8080；
+// App 调试：Android 模拟器（MuMu 等）默认用 10.0.2.2 访问电脑宿主机；
+// 真机调试需把 APP-PLUS 的地址改为电脑局域网 IP，如 http://192.168.1.10:8080
+let BASE_URL = 'http://localhost:8080'
+// #ifdef H5
+BASE_URL = 'http://' + (typeof window !== 'undefined' && window.location ? window.location.hostname : 'localhost') + ':8080'
+// #endif
+// #ifdef APP-PLUS
+BASE_URL = 'http://10.0.2.2:8080'
+// #endif
 
 function request(url, method = 'GET', data = {}) {
   const token = uni.getStorageSync('token')

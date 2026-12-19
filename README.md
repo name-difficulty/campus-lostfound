@@ -36,9 +36,10 @@ Windows PowerShell 用 `$env:DB_PASSWORD="..."` 设置。
 1. 建库：MySQL 执行 `backend/src/main/resources/sql/schema.sql` 和 `data.sql`
 2. 启动后端：`cd backend && mvn spring-boot:run`，访问 `http://localhost:8080`
 3. 启动前端：`cd frontend && npm install && npm run dev`，访问 `http://localhost:5173`
-4. 移动端：HBuilderX 打开 `mobile`，运行到浏览器(H5)/模拟器/真机（页面入口为 `pages/login/login`）
-   - H5：`utils/request.js` 自动使用当前页面主机名访问 8080 端口；模拟器（App）：默认用 `10.0.2.2` 访问电脑宿主机
-   - 真机调试时把 `mobile/utils/request.js` 里 APP-PLUS 的 `BASE_URL` 改为电脑局域网 IP
+4. 移动端：HBuilderX 打开 `mobile`，运行到浏览器(H5)/手机/模拟器（页面入口为 `pages/login/login`）
+   - H5：`utils/request.js` 自动使用当前页面主机名访问 8080 端口
+   - 真机 USB 调试（推荐）：手机开启 USB 调试并连接电脑后，先执行 `adb reverse tcp:8080 tcp:8080`，App 端默认通过 `127.0.0.1:8080` 访问电脑后端
+   - 同一 Wi-Fi 调试：把 `mobile/utils/request.js` 里 APP-PLUS 的 `BASE_URL` 改为电脑局域网 IP（如 `http://192.168.1.10:8080`），并放行防火墙 8080 端口
 
 ## 测试账号（教学演示用，非真实凭据）
 - 管理员：admin / 123456
